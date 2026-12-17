@@ -1,0 +1,20 @@
+plugins {
+    // see https://fabricmc.net/develop/ for new versions
+    id 'fabric-loom' version '1.7-SNAPSHOT' apply false
+    // see https://projects.neoforged.net/neoforged/moddevgradle for new versions
+    id 'net.neoforged.moddev' version '0.1.110' apply false
+}
+
+subprojects {
+    repositories {
+        maven {
+            name = 'MrCrayfish'
+            url = 'https://maven.pkg.github.com/MrCrayfish/Maven'
+            credentials {
+                username = findProperty('gpr.user') ?: System.getenv('FRAMEWORK_MAVEN_USER')
+                password = findProperty('gpr.key') ?: System.getenv('FRAMEWORK_MAVEN_TOKEN')
+            }
+            content { includeGroup 'com.mrcrayfish' }
+        }
+    }
+}

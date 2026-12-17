@@ -1,0 +1,9 @@
+{
+  "title": {
+    "translate":"guide.common.items"
+  },
+  "body": {
+    "translate":"guide.common.items.desc"
+  },
+  "buttons": ["lpsm_example:items/example"]
+}

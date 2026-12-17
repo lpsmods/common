@@ -1,0 +1,51 @@
+plugins {
+    id 'multiloader-loader'
+    id 'fabric-loom'
+}
+
+loom.createRemapConfigurations(sourceSets.test)
+
+dependencies {
+    modTestImplementation("com.mrcrayfish:framework-fabric:${minecraft_version}-${framework_version}") {
+        // The main source set already supplies the project's loader and Fabric API.
+        exclude group: 'net.fabricmc', module: 'fabric-loader'
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
+    }
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+}
+
+loom {
+    def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
+    if (aw.exists()) {
+        accessWidenerPath.set(aw)
+    }
+    mixin {
+        defaultRefmapName.set("${mod_id}.refmap.json")
+    }
+    mods {
+        lpsm_common { sourceSet sourceSets.main }
+        lpsm_example { sourceSet sourceSets.test }
+    }
+    runs {
+        client {
+            client()
+            source sourceSets.test
+            setConfigName('Fabric Client')
+            ideConfigGenerated(true)
+            runDir('runs/client')
+        }
+        server {
+            server()
+            source sourceSets.test
+            setConfigName('Fabric Server')
+            ideConfigGenerated(true)
+            runDir('runs/server')
+        }
+    }
+}

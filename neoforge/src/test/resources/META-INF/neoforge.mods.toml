@@ -1,0 +1,38 @@
+modLoader = "javafml" 
+loaderVersion = "${neoforge_loader_version_range}" 
+license = "${license}" 
+issueTrackerURL="https://github.com/lpsmods/common/issues"
+
+[[mods]] 
+modId = "${mod_id}" 
+version = "${version}" 
+displayName = "${mod_name}" 
+displayURL="https://lpsmods.dev/" 
+logoFile="assets/${mod_id}/banner.png"
+credits="${credits}" 
+authors = "${mod_author}" 
+description = '''${description}'''
+
+[[dependencies.${mod_id}]] 
+modId = "neoforge" 
+type="required" 
+versionRange = "[${neoforge_version},)" 
+ordering = "NONE" 
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type="required" 
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "lpsm_common"
+type = "required"
+versionRange = "[${version},)"
+
+[[dependencies.${mod_id}]]
+modId = "framework"
+type = "required"
+versionRange = "[${framework_version},)"

@@ -1,0 +1,9 @@
+{
+  "title": {
+    "translate":"guide.common.blocks"
+  },
+  "body": {
+    "translate":"guide.common.blocks.desc"
+  },
+  "buttons": ["lpsm_example:blocks/example"]
+}

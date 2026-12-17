@@ -1,0 +1,9 @@
+{
+  "title": {
+    "translate":"guide.common.mobs"
+  },
+  "body": {
+    "translate":"guide.common.mobs.desc"
+  },
+  "buttons": ["lpsm_example:changelogs/example"]
+}

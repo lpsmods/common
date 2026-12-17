@@ -1,0 +1,28 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "${mod_author}"
+    ],
+    "contact": {
+        "homepage": "https://lpsmods.dev/",
+        "sources": "https://github.com/lpsmods/common"
+    },
+    "license": "${license}",
+    "environment": "*",
+    "entrypoints": {
+        "main": ["dev.lpsmods.common.ComponentSetup"],
+        "client": [
+            "dev.lpsmods.common.CommonSetup"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version}",
+        "fabric-api": "*",
+        "minecraft": "${minecraft_version}",
+        "java": ">=${java_version}"
+    }
+}

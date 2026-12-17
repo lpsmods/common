@@ -1,0 +1,21 @@
+{
+  "title": "Common Guide Book",
+  "body": "The main page.",
+  "buttons": [
+    "lpsm_example:example",
+    "lpsm_example:blocks",
+    "lpsm_example:items",
+    "lpsm_example:mobs",
+    "lpsm_example:changelogs"
+  ],
+  "hidden": false,
+  "keywords": ["seo"],
+  "show_event": {
+    "action": "run_command",
+    "value": "say SHOW"
+  },
+  "close_event": {
+    "action": "run_command",
+    "value": "say CLOSE"
+  }
+}
