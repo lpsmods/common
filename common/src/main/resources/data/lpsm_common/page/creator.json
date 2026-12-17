@@ -1,0 +1,51 @@
+{
+  "title": {
+    "translate":"guide.common.creator"
+  },
+  "body": {
+    "translate":"guide.common.creator.desc"
+  },
+  "icon": "lpsm_common:textures/gui/sprites/lunggolfs/domain_bg.png",
+  "buttons": [
+    {
+      "label": {
+        "translate":"guide.common.creator.kofi"
+      },
+      "icon": "lpsm_common:textures/gui/sprites/lunggolfs/kofi_bg.png",
+      "click_event": {
+        "action": "open_url",
+        "url": "https://ko-fi.com/legopitstop"
+      }
+    },
+    {
+      "label": {
+        "translate":"guide.common.creator.patreon"
+      },
+      "icon": "lpsm_common:textures/gui/sprites/lunggolfs/patreon_bg.png",
+      "click_event": {
+        "action": "open_url",
+        "url": "https://www.patreon.com/cw/Legopitstop"
+      }
+    },
+    {
+      "label": {
+        "translate":"guide.common.creator.website"
+      },
+      "icon": "lpsm_common:textures/gui/sprites/lunggolfs/domain_bg.png",
+      "click_event": {
+        "action": "open_url",
+        "url": "https://lpsmods.dev"
+      }
+    },
+    {
+      "label": {
+        "translate":"guide.common.creator.discord"
+      },
+      "icon": "lpsm_common:textures/gui/sprites/lunggolfs/discord_bg.png",
+      "click_event": {
+        "action": "open_url",
+        "url": "https://discord.lpsmods.dev"
+      }
+    }
+  ]
+}

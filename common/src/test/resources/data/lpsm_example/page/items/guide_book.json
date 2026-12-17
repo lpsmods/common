@@ -1,0 +1,14 @@
+{
+  "title": "Guide Book",
+  "icon": { "item": "lpsm_example:guide_book" },
+  "contents": [
+    {"type": "item", "item": "lpsm_example:guide_book", "size": 24},
+    {"type": "text", "text": "desc"},
+    {"type": "spacer"},
+    {"type": "heading", "text": "Usage"},
+    {"type": "text", "text": "Used to break stone like blocks."},
+    {"type": "spacer"},
+    {"type": "heading", "text": "Obtain"},
+    {"type": "text", "text": "Crafted with Planks and Sticks."}
+  ]
+}

@@ -5,6 +5,8 @@
   "body": {
     "translate":"guide.common.blocks.desc"
   },
-  "icon": "textures/block/stone.png",
+  "icon": {"item":  "minecraft:stone"},
+  "button_layout": { "columns": 1, "width": 200, "alignment": "center" },
+  "done_text": "Close guide",
   "buttons": ["lpsm_example:blocks/example", "lpsm_example:blocks/cobblestone"]
 }

@@ -1,7 +1,0 @@
-{
-  "title": "Example Item",
-  "body": {
-    "translate":"guide.common.items.example.desc"
-  },
-  "icon": "textures/item/paper.png"
-}

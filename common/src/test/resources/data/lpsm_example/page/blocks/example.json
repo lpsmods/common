@@ -1,7 +1,16 @@
 {
   "title": "Example Block",
-  "body": {
-    "translate":"guide.common.blocks.example.desc"
-  },
-  "icon": "textures/block/stone.png"
+  "icon": { "block": "minecraft:stone" },
+  "contents": [
+    {"type": "preview", "item": "minecraft:stone", "size": 48},
+    {"type": "text", "text": "desc"},
+    {"type": "spacer"},
+    {"type": "table", "rows": [["Tool", "Pickaxe"], ["Blast Resistance", "1"], ["Hardness", "1"], ["Luminous",
+      {
+        "text":"No", "color": "red"
+      }]]},
+    {"type": "spacer"},
+    {"type": "heading", "text": "Obtain"},
+    {"type": "text", "text": "Generates underground at Y=0"}
+  ]
 }

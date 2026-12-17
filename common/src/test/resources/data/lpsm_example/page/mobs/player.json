@@ -1,0 +1,13 @@
+{
+  "title": "Example Mob",
+  "icon": { "entity": "minecraft:player" },
+  "contents": [
+    {"type": "entity", "entity": "minecraft:player"},
+    {"type": "text", "text": "desc"},
+    {"type": "spacer"},
+    {"type": "table", "rows": [["Mob type", "Monster"], ["Health", "20"], ["Behavior",
+      {
+        "text":"Hostile", "color": "red"
+      }], ["Drops", "1-2 Rotten Flesh"], ["Spawning", "Spawns underground"]]}
+  ]
+}

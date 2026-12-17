@@ -1,7 +1,19 @@
 {
   "title": "Creeper",
-  "body": {
-    "translate":"guide.common.mobs.example.desc"
-  },
-  "icon": "textures/item/creeper_spawn_egg.png"
+  "icon": { "entity": "minecraft:creeper" },
+  "contents": [
+    {
+      "type": "infobox",
+      "title": "Creeper",
+      "preview": { "entity": "minecraft:creeper" },
+      "rows": [
+        {"label": "Mob type", "value": "Monster"},
+        {"label": "Health", "value": "20"},
+        {"label": "Behavior", "value": {"text": "Hostile", "color": "red"}},
+        {"label": "Drops", "value": "Gunpowder"}
+      ]
+    },
+    {"type": "spacer"},
+    {"type": "text", "text": "Creepers explode when they get close to a player."}
+  ]
 }

@@ -5,6 +5,8 @@
   "body": {
     "translate":"guide.common.mobs.desc"
   },
-  "icon": "textures/item/creeper_spawn_egg.png",
-  "buttons": ["lpsm_example:mobs/example", "lpsm_example:mobs/creeper"]
+  "icon": {
+    "item": "minecraft:gunpowder"
+  },
+  "buttons": ["lpsm_example:mobs/player", "lpsm_example:mobs/creeper"]
 }

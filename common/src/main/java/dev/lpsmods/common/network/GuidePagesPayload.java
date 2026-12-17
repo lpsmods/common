@@ -31,5 +31,8 @@ public record GuidePagesPayload(Map<ResourceLocation, GuidePage> pages) implemen
     public void applyToClient() {
         GuidePageManager.PAGES.clear();
         GuidePageManager.PAGES.putAll(pages);
+        var manager = net.minecraft.client.Minecraft.getInstance();
+        if (manager != null) dev.lpsmods.common.data.GuideValidation.textures(pages,
+                id -> manager.getResourceManager().getResource(id).isPresent(), com.mojang.logging.LogUtils.getLogger()::warn);
     }
 }

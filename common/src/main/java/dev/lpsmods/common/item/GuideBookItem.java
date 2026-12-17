@@ -2,6 +2,7 @@ package dev.lpsmods.common.item;
 
 import dev.lpsmods.common.core.CommonDataComponents;
 import dev.lpsmods.common.client.GuideScreen;
+import dev.lpsmods.common.data.GuideNavigation;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -24,6 +25,11 @@ public class GuideBookItem extends Item {
         this(new Item.Properties().stacksTo(1).component(CommonDataComponents.PAGE_ID, pageId));
     }
 
+    public GuideBookItem(ResourceLocation pageId, GuideNavigation navigation) {
+        this(new Item.Properties().stacksTo(1).component(CommonDataComponents.PAGE_ID, pageId)
+                .component(CommonDataComponents.NAVIGATION, navigation));
+    }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand) {
         ItemStack stack = pPlayer.getItemInHand(pUsedHand);
@@ -36,7 +42,7 @@ public class GuideBookItem extends Item {
             return super.use(pLevel, pPlayer, pUsedHand);
         }
         if (pLevel.isClientSide) {
-            GuideScreen.open(pageId);
+            GuideScreen.resume(pageId, stack.getOrDefault(CommonDataComponents.NAVIGATION, GuideNavigation.DEFAULT));
         }
         return InteractionResultHolder.sidedSuccess(stack, pLevel.isClientSide);
     }

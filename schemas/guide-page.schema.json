@@ -1,0 +1,509 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LPSMods guide page",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "$ref": "#/$defs/component" },
+    "name": { "$ref": "#/$defs/component" },
+    "body": { "$ref": "#/$defs/component" },
+    "done_text": { "$ref": "#/$defs/component" },
+    "button_layout": {
+      "type": "object",
+      "properties": {
+        "columns": { "type": "integer", "minimum": 1, "maximum": 4, "default": 2 },
+        "width": { "type": "integer", "minimum": 52, "maximum": 1024, "default": 150 },
+        "alignment": { "enum": ["left", "center", "right"], "default": "center" }
+      },
+      "additionalProperties": false
+    },
+    "icon": { "$ref": "#/$defs/icon" },
+    "hidden": { "type": "boolean" },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "condition": { "$ref": "#/$defs/condition" },
+    "contents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/block" }
+    },
+    "buttons": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/id" },
+          { "$ref": "#/$defs/button" }
+        ]
+      }
+    },
+    "show_event": { "$ref": "#/$defs/click" },
+    "close_event": { "$ref": "#/$defs/click" }
+  },
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "title"
+      ]
+    },
+    {
+      "required": [
+        "name"
+      ]
+    }
+  ],
+  "$defs": {
+    "icon": {
+      "oneOf": [
+        { "$ref": "#/$defs/id" },
+        {
+          "type": "object",
+          "properties": {
+            "item": { "$ref": "#/$defs/id" },
+            "block": { "$ref": "#/$defs/id" },
+            "entity": { "$ref": "#/$defs/id" }
+          },
+          "minProperties": 1,
+          "maxProperties": 1,
+          "additionalProperties": false
+        }
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    },
+    "component": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string" },
+            "translate": { "type": "string" },
+            "with": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/component" }
+            },
+            "extra": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/component" }
+            },
+            "bold": { "type": "boolean" },
+            "color": { "type": "string" },
+            "italic": { "type": "boolean" },
+            "underlined": { "type": "boolean" },
+            "hoverEvent": { "type": "object" },
+            "clickEvent": { "$ref": "#/$defs/click" }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "array",
+          "items": { "$ref": "#/$defs/component" },
+          "minItems": 1
+        }
+      ]
+    },
+    "click": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "open_page" },
+            "page_id": { "$ref": "#/$defs/id" }
+          },
+          "required": [
+            "action",
+            "page_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "open_url",
+                "run_command",
+                "suggest_command",
+                "copy_to_clipboard",
+                "change_page"
+              ]
+            },
+            "value": { "type": "string" }
+          },
+          "required": [
+            "action",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "open_url" },
+            "url": { "type": "string" }
+          },
+          "required": [
+            "action",
+            "url"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "run_command" },
+            "command": { "type": "string" }
+          },
+          "required": [
+            "action",
+            "command"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "condition": {
+      "$ref": "#/$defs/id",
+      "description": "Minecraft data-pack predicate ID evaluated for the reader."
+    },
+    "button": {
+      "type": "object",
+      "properties": {
+        "label": { "$ref": "#/$defs/component" },
+        "icon": { "$ref": "#/$defs/icon" },
+        "item": { "$ref": "#/$defs/id" },
+        "tooltip": { "$ref": "#/$defs/component" },
+        "badge": { "$ref": "#/$defs/component" },
+        "enabled": { "$ref": "#/$defs/condition" },
+        "condition": { "$ref": "#/$defs/condition" },
+        "disabled_tooltip": { "$ref": "#/$defs/component" },
+        "confirm": { "$ref": "#/$defs/component" },
+        "color": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16777215
+        },
+        "background": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16777215
+        },
+        "page": { "$ref": "#/$defs/id" },
+        "click_event": { "$ref": "#/$defs/click" },
+        "top_margin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bottom_margin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "top_divider": { "type": "boolean" },
+        "bottom_divider": { "type": "boolean" }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "text" },
+            "text": { "$ref": "#/$defs/component" },
+            "scale": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "alignment": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "heading" },
+            "text": { "$ref": "#/$defs/component" },
+            "scale": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "alignment": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "spacer" },
+            "height": { "type": "integer", "minimum": 1, "maximum": 1024, "default": 8 }
+          },
+          "required": ["type"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "divider" }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "image" },
+            "texture": { "$ref": "#/$defs/id" },
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "alignment": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "texture",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "item" },
+            "item": { "$ref": "#/$defs/id" },
+            "size": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 128
+            },
+            "alignment": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "item"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "entity" },
+            "entity": { "$ref": "#/$defs/id" },
+            "size": { "type": "integer", "minimum": 8, "maximum": 128, "default": 64 },
+            "alignment": { "enum": ["left", "center", "right"], "default": "center" }
+          },
+          "required": ["type", "entity"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "preview" },
+            "item": { "$ref": "#/$defs/id" },
+            "size": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 128
+            },
+            "alignment": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "item"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "recipe" },
+            "recipe": { "$ref": "#/$defs/id" }
+          },
+          "required": [
+            "type",
+            "recipe"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "button" },
+            "label": { "$ref": "#/$defs/component" },
+            "icon": { "$ref": "#/$defs/icon" },
+            "item": { "$ref": "#/$defs/id" },
+            "tooltip": { "$ref": "#/$defs/component" },
+            "badge": { "$ref": "#/$defs/component" },
+            "enabled": { "$ref": "#/$defs/condition" },
+            "condition": { "$ref": "#/$defs/condition" },
+            "disabled_tooltip": { "$ref": "#/$defs/component" },
+            "confirm": { "$ref": "#/$defs/component" },
+            "color": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16777215
+            },
+            "background": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16777215
+            },
+            "page": { "$ref": "#/$defs/id" },
+            "click_event": { "$ref": "#/$defs/click" },
+            "top_margin": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bottom_margin": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "top_divider": { "type": "boolean" },
+            "bottom_divider": { "type": "boolean" }
+          },
+          "required": [
+            "type",
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "row" },
+            "buttons": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/button" },
+              "minItems": 1,
+              "maxItems": 4
+            }
+          },
+          "required": [
+            "type",
+            "buttons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "section" },
+            "title": { "$ref": "#/$defs/component" },
+            "collapsed": { "type": "boolean" },
+            "contents": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/block" }
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "contents"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "infobox" },
+            "title": { "$ref": "#/$defs/component" },
+            "preview": { "$ref": "#/$defs/icon" },
+            "size": { "type": "integer", "minimum": 8, "maximum": 128, "default": 80 },
+            "width": { "type": "integer", "minimum": 80, "maximum": 1024, "default": 160 },
+            "alignment": { "enum": ["left", "center", "right"], "default": "right" },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": { "$ref": "#/$defs/component" },
+                  "value": { "$ref": "#/$defs/component" }
+                },
+                "required": ["label", "value"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["type"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "table" },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/component" },
+                "minItems": 1,
+                "maxItems": 8
+              }
+            }
+          },
+          "required": [
+            "type",
+            "rows"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

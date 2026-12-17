@@ -6,7 +6,8 @@
     "lpsm_example:blocks",
     "lpsm_example:items",
     "lpsm_example:mobs",
-    "lpsm_example:changelogs"
+    "lpsm_example:changelogs",
+    "lpsm_common:creator"
   ],
   "hidden": false,
   "keywords": ["seo"],
