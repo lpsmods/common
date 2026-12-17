@@ -1,0 +1,7 @@
+{
+  "title": "Paper",
+  "body": {
+    "translate":"guide.common.items.example.desc"
+  },
+  "icon": "textures/item/paper.png"
+}

@@ -42,7 +42,7 @@ public final class GuideScreen extends Screen {
     private int left, top, right, bottom;
 
     private GuideScreen(ResourceLocation id, GuidePage page) {
-        super(Component.literal(page.title()));
+        super(page.title());
         this.id = id;
         this.page = page;
     }
@@ -60,7 +60,7 @@ public final class GuideScreen extends Screen {
 
     @Override
     public Component getTitle() {
-        return Component.literal(page.title());
+        return page.title();
     }
 
     private GuideCondition.Viewer viewer() {
@@ -95,7 +95,7 @@ public final class GuideScreen extends Screen {
         int end = bottom - 40;
         int y = start;
         int index = 0;
-        for (var line : font.split(Component.literal(page.body()), contentWidth)) {
+        for (var line : font.split(page.body(), contentWidth)) {
             if (y + font.lineHeight > end) {
                 index++;
                 y = start;
@@ -115,7 +115,8 @@ public final class GuideScreen extends Screen {
             y += before;
             if (index == sheet) {
                 if (button.topDivider()) dividers.add(y - 4);
-                addRenderableWidget(new EntryButton(x, y, contentWidth, button, ignored -> activate(button)));
+                int inset = button.icon().isPresent() ? EntryButton.ICON_SPACE : 0;
+                addRenderableWidget(new EntryButton(x + inset, y, contentWidth - inset, button, ignored -> activate(button)));
                 if (button.bottomDivider()) dividers.add(y + 23);
             }
             y += 24 + after;
@@ -212,8 +213,8 @@ public final class GuideScreen extends Screen {
 
         var title = getTitle().copy().withStyle(ChatFormatting.BOLD);
         var clippedTitle = font.substrByWidth(title, right - left - 32);
-        g.drawString(font, Component.literal(clippedTitle.getString()).withStyle(ChatFormatting.BOLD),
-                left + 16, top + 13, 0xFFFFFFFF, true);
+        g.drawCenteredString(font, Component.literal(clippedTitle.getString()).withStyle(ChatFormatting.BOLD),
+                width / 2, top + 13, 0xFFFFFFFF);
         for (Line line : lines) g.drawString(font, line.text(), left + 16, line.y(), 0xFFFFFFFF, true);
         for (int y : dividers) g.fill(left + 16, y, right - 16, y + 1, 0x99FFFFFF);
         if (sheets > 1) {
@@ -229,20 +230,19 @@ public final class GuideScreen extends Screen {
     }
 
     private static final class EntryButton extends Button {
+        private static final int ICON_SPACE = 16 + 4;
         private final GuideButton entry;
 
         EntryButton(int x, int y, int width, GuideButton entry, OnPress press) {
-            super(x, y, width, 20, Component.literal(entry.label()), press, DEFAULT_NARRATION);
+            super(x, y, width, 20, entry.label(), press, DEFAULT_NARRATION);
             this.entry = entry;
             active = entry.clickEvent().isPresent();
         }
 
         @Override
         public void renderString(GuiGraphics g, Font font, int color) {
-            entry.icon().ifPresent(texture -> icon(g, texture, getX() + 5, getY() + 2));
-            int padding = entry.icon().isPresent() ? 25 : 5;
-            renderScrollingString(g, font, getMessage(), getX() + padding, getY(),
-                    getRight() - padding, getBottom(), color);
+            entry.icon().ifPresent(texture -> icon(g, texture, getX() - ICON_SPACE, getY() + 2));
+            super.renderString(g, font, color);
         }
     }
 }

@@ -5,5 +5,6 @@
   "body": {
     "translate":"guide.common.items.desc"
   },
-  "buttons": ["lpsm_example:items/example"]
+  "icon": "textures/item/paper.png",
+  "buttons": ["lpsm_example:items/example", "lpsm_example:items/paper"]
 }

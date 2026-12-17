@@ -5,5 +5,6 @@
   "body": {
     "translate":"guide.common.blocks.desc"
   },
-  "buttons": ["lpsm_example:blocks/example"]
+  "icon": "textures/block/stone.png",
+  "buttons": ["lpsm_example:blocks/example", "lpsm_example:blocks/cobblestone"]
 }

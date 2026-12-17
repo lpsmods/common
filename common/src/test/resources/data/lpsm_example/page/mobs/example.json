@@ -2,5 +2,6 @@
   "title": "Example Mob",
   "body": {
     "translate":"guide.common.mobs.example.desc"
-  }
+  },
+  "icon": "textures/item/creeper_spawn_egg.png"
 }

@@ -42,6 +42,8 @@ artifacts {
 
 tasks.register('checkGuideConditions', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
+    workingDir layout.buildDirectory.get().asFile
+    args sourceSets.test.output.resourcesDir.absolutePath
     mainClass = 'dev.lpsmods.common.GuideConditionTest'
     javaLauncher = javaToolchains.launcherFor(java.toolchain)
 }

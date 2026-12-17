@@ -1,0 +1,37 @@
+name: Publish Common to GitHub Packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-common
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      FRAMEWORK_MAVEN_USER: ${{ vars.FRAMEWORK_MAVEN_USER }}
+      FRAMEWORK_MAVEN_TOKEN: ${{ secrets.FRAMEWORK_MAVEN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build and test all modules
+        run: bash ./gradlew build
+      - name: Publish Common, Fabric and NeoForge
+        env:
+          GITHUB_PACKAGES_URL: https://maven.pkg.github.com/${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash ./gradlew publishAllPublicationsToGitHubPackagesRepository
