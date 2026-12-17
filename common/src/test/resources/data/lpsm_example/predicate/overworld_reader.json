@@ -1,14 +1,19 @@
 [
   {
     "condition": "minecraft:location_check",
-    "predicate": {"dimension": "minecraft:overworld"}
+    "predicate": { "dimension": "minecraft:overworld" }
   },
   {
     "condition": "minecraft:inverted",
     "term": {
       "condition": "minecraft:entity_properties",
       "entity": "this",
-      "predicate": {"type_specific": {"type": "minecraft:player", "gamemode": ["spectator"]}}
+      "predicate": {
+        "type_specific": {
+          "type": "minecraft:player",
+          "gamemode": ["spectator"]
+        }
+      }
     }
   }
 ]

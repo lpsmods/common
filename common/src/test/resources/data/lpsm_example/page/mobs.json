@@ -1,9 +1,9 @@
 {
   "title": {
-    "translate":"guide.common.mobs"
+    "translate": "guide.common.mobs"
   },
   "body": {
-    "translate":"guide.common.mobs.desc"
+    "translate": "guide.common.mobs.desc"
   },
   "icon": {
     "item": "minecraft:gunpowder"

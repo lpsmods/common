@@ -4,12 +4,19 @@
     {
       "condition": "minecraft:entity_properties",
       "entity": "this",
-      "predicate": {"type_specific": {"type": "minecraft:player", "gamemode": ["creative"]}}
+      "predicate": {
+        "type_specific": {
+          "type": "minecraft:player",
+          "gamemode": ["creative"]
+        }
+      }
     },
     {
       "condition": "minecraft:entity_properties",
       "entity": "this",
-      "predicate": {"slots": {"container.*": {"items": "minecraft:stick"}}}
+      "predicate": {
+        "slots": { "container.*": { "items": "minecraft:stick" } }
+      }
     }
   ]
 }

@@ -3,27 +3,75 @@
   "icon": { "item": "minecraft:crafting_table" },
   "keywords": ["crafting", "showcase"],
   "contents": [
-    {"type": "heading", "text": "Crafting table", "alignment": "center"},
-    {"type": "preview", "item": "minecraft:crafting_table", "size": 56},
-    {"type": "text", "text": "Drag the model to rotate it. Click an ingredient to look up recipes."},
-    {"type": "recipe", "recipe": "minecraft:crafting_table"},
-    {"type": "divider"},
-    {"type": "section", "title": "Materials", "contents": [
-      {"type": "item", "item": "minecraft:oak_planks", "size": 24},
-      {"type": "table", "rows": [["Material", "Count"], ["Planks", "4"]]},
-      {"type": "image", "texture": "minecraft:textures/block/oak_planks.png", "width": 32, "height": 32}
-    ]},
-    {"type": "row", "buttons": [
-      {"label": "Blocks", "page": "lpsm_example:blocks", "badge": "NEW", "tooltip": "Browse blocks",
-       "item": "minecraft:stone", "color": 16777215, "background": 3100495},
-      {"label": "Items", "page": "lpsm_example:items", "confirm": "Open the item guide?",
-       "enabled": "lpsm_example:creative_or_stick",
-       "disabled_tooltip": "Carry a stick or switch to creative mode."}
-    ]},
-    {"type": "button", "label": "Home", "page": "lpsm_example:home",
-     "condition": "lpsm_example:overworld_reader"},
-    {"type": "text", "text": {"text": "Copy recipe ID", "underlined": true,
-      "hoverEvent": {"action": "show_text", "contents": "minecraft:crafting_table"},
-      "clickEvent": {"action": "copy_to_clipboard", "value": "minecraft:crafting_table"}}}
+    { "type": "heading", "text": "Crafting table", "alignment": "center" },
+    { "type": "preview", "item": "minecraft:crafting_table", "size": 56 },
+    {
+      "type": "text",
+      "text": "Drag the model to rotate it. Click an ingredient to look up recipes."
+    },
+    { "type": "recipe", "recipe": "minecraft:crafting_table" },
+    { "type": "divider" },
+    {
+      "type": "section",
+      "title": "Materials",
+      "contents": [
+        { "type": "item", "item": "minecraft:oak_planks", "size": 24 },
+        {
+          "type": "table",
+          "rows": [
+            ["Material", "Count"],
+            ["Planks", "4"]
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minecraft:textures/block/oak_planks.png",
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "buttons": [
+        {
+          "label": "Blocks",
+          "page": "lpsm_example:blocks",
+          "badge": "NEW",
+          "tooltip": "Browse blocks",
+          "item": "minecraft:stone",
+          "color": 16777215,
+          "background": 3100495
+        },
+        {
+          "label": "Items",
+          "page": "lpsm_example:items",
+          "confirm": "Open the item guide?",
+          "enabled": "lpsm_example:creative_or_stick",
+          "disabled_tooltip": "Carry a stick or switch to creative mode."
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "label": "Home",
+      "page": "lpsm_example:home",
+      "condition": "lpsm_example:overworld_reader"
+    },
+    {
+      "type": "text",
+      "text": {
+        "text": "Copy recipe ID",
+        "underlined": true,
+        "hoverEvent": {
+          "action": "show_text",
+          "contents": "minecraft:crafting_table"
+        },
+        "clickEvent": {
+          "action": "copy_to_clipboard",
+          "value": "minecraft:crafting_table"
+        }
+      }
+    }
   ]
 }

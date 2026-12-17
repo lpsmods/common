@@ -2,12 +2,19 @@
   "title": "Example Mob",
   "icon": { "entity": "minecraft:player" },
   "contents": [
-    {"type": "entity", "entity": "minecraft:player"},
-    {"type": "text", "text": "desc"},
-    {"type": "spacer"},
-    {"type": "table", "rows": [["Mob type", "Monster"], ["Health", "20"], ["Behavior",
-      {
-        "text":"Hostile", "color": "red"
-      }], ["Drops", "1-2 Rotten Flesh"], ["Spawning", "Spawns underground"]]}
+    {
+      "type": "infobox",
+      "title": "Player",
+      "preview": { "entity": "minecraft:player" },
+      "rows": [
+        { "label": "Mob type", "value": "Monster" },
+        { "label": "Health", "value": "20" },
+        { "label": "Behavior", "value": { "text": "Hostile", "color": "red" } },
+        { "label": "Drops", "value": "Gunpowder" }
+      ]
+    },
+    { "type": "text", "text": "desc" },
+    { "type": "heading", "text": "Spawning" },
+    { "type": "text", "text": "Spawns underground" }
   ]
 }

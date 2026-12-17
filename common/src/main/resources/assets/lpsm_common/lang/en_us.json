@@ -24,5 +24,21 @@
     "guide.common.recipes": "Recipes",
     "guide.common.recipes.desc": "All recipes in this mod!\n\n",
     "guide.common.changelogs": "Changelogs",
-    "guide.common.changelogs.desc": "All notable changes to this mod will be documented here.\n\n"
+    "guide.common.changelogs.desc": "All notable changes to this mod will be documented here.\n\n",
+
+    "guide.common.faq": "FAQ",
+    "guide.common.faq.1": "Do you plan to update this?",
+    "guide.common.faq.1.answer": "Yes, I always plan on updating my projects to the newest Minecraft version. However, updating projects takes quite a bit of free time that I don't always have.",
+    "guide.common.faq.2": "How do I report bugs or request features?",
+    "guide.common.faq.2.answer": "You can submit a bug report or feature request via the GitHub Repository.",
+    "guide.common.faq.3": "How do I contribute?",
+    "guide.common.faq.3.answer": "See the CONTRIBUTING.md file in the GitHub Repository for more information about contributing.",
+    "guide.common.faq.4": "Can I add this to my mod pack?",
+    "guide.common.faq.4.answer": "Sure, as long as you give appropriate credit and follow the license.",
+    "guide.common.faq.5": "Are you going to downgrade to older versions?",
+    "guide.common.faq.5.answer": "I will if there is enough demand for a specific version and I have the time.",
+    "guide.common.faq.6": "What license does this use, and what does it allow commercially?",
+    "guide.common.faq.6.answer": "This project uses CC BY-NC-SA 4.0 license, Meaning you cannot sell the project or include it in paid projects.",
+    "guide.common.faq.7": "Am I allowed to distribute or monetize this?",
+    "guide.common.faq.7.answer": "Yes, you CAN copy and share the work,\n\nNo, you CANNOT sell it or use it commercially."
 }

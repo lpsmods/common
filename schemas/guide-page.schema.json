@@ -1,68 +1,132 @@
 {
+  "$id": "https://raw.githubusercontent.com/lpsmods/common/refs/heads/1.21.1/schemas/guide-page.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "LPSMods guide page",
+  "description": "A guide book page. The reader displays the body, ordered content blocks, then navigation buttons.",
   "type": "object",
   "properties": {
-    "$schema": { "type": "string" },
-    "title": { "$ref": "#/$defs/component" },
-    "name": { "$ref": "#/$defs/component" },
-    "body": { "$ref": "#/$defs/component" },
-    "done_text": { "$ref": "#/$defs/component" },
+    "$schema": {
+      "description": "Path or URL of the guide page schema used by your JSON editor.",
+      "type": "string"
+    },
+    "title": {
+      "description": "Page heading and default label for links to this page.",
+      "$ref": "#/$defs/component"
+    },
+    "name": {
+      "description": "Legacy alias for title. Use title for new pages.",
+      "$ref": "#/$defs/component"
+    },
+    "body": {
+      "description": "Introductory text displayed above the content blocks.",
+      "$ref": "#/$defs/component"
+    },
+    "done_text": {
+      "description": "Footer button label. Defaults to the localized Done text. Clicking it still closes the guide.",
+      "$ref": "#/$defs/component"
+    },
     "button_layout": {
+      "description": "Layout for page links, search results and bookmarks. Explicit button and row blocks keep their own layout.",
       "type": "object",
       "properties": {
-        "columns": { "type": "integer", "minimum": 1, "maximum": 4, "default": 2 },
-        "width": { "type": "integer", "minimum": 52, "maximum": 1024, "default": 150 },
-        "alignment": { "enum": ["left", "center", "right"], "default": "center" }
+        "columns": {
+          "description": "Maximum buttons per row. Defaults to two and decreases when space is limited.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "default": 2
+        },
+        "width": {
+          "description": "Preferred width of each button in GUI pixels, excluding the icon. Defaults to 150.",
+          "type": "integer",
+          "minimum": 52,
+          "maximum": 1024,
+          "default": 150
+        },
+        "alignment": {
+          "description": "Horizontal placement of each row, including an incomplete final row. Defaults to center.",
+          "enum": ["left", "center", "right"],
+          "default": "center"
+        }
       },
       "additionalProperties": false
     },
-    "icon": { "$ref": "#/$defs/icon" },
-    "hidden": { "type": "boolean" },
+    "icon": {
+      "description": "Icon shown on links to this page and used as the default infobox preview.",
+      "$ref": "#/$defs/icon"
+    },
+    "hidden": {
+      "description": "Hide this page from automatic links, search results and listings. Direct links can still open it.",
+      "type": "boolean"
+    },
     "keywords": {
+      "description": "Additional search terms that do not appear in the page text.",
       "type": "array",
       "items": { "type": "string" }
     },
-    "condition": { "$ref": "#/$defs/condition" },
+    "condition": {
+      "description": "Predicate the reader must satisfy to open this page.",
+      "$ref": "#/$defs/condition"
+    },
     "contents": {
+      "description": "Content blocks in display order. Place a floating infobox before the text that should wrap around it.",
       "type": "array",
       "items": { "$ref": "#/$defs/block" }
     },
     "buttons": {
+      "description": "Navigation grid below the content. Use page IDs for automatic links or button objects for custom labels and actions.",
       "type": "array",
       "items": {
         "oneOf": [
-          { "$ref": "#/$defs/id" },
+          {
+            "description": "Destination page ID. The link inherits its title and icon.",
+            "$ref": "#/$defs/id"
+          },
           { "$ref": "#/$defs/button" }
         ]
       }
     },
-    "show_event": { "$ref": "#/$defs/click" },
-    "close_event": { "$ref": "#/$defs/click" }
+    "show_event": {
+      "description": "Stored page opening event. The reader does not run it automatically.",
+      "$ref": "#/$defs/click"
+    },
+    "close_event": {
+      "description": "Stored page closing event. The reader does not run it automatically.",
+      "$ref": "#/$defs/click"
+    }
   },
   "additionalProperties": false,
   "anyOf": [
     {
-      "required": [
-        "title"
-      ]
+      "required": ["title"]
     },
     {
-      "required": [
-        "name"
-      ]
+      "required": ["name"]
     }
   ],
   "$defs": {
     "icon": {
+      "description": "Use a texture path or an object containing exactly one item, block or entity ID.",
       "oneOf": [
-        { "$ref": "#/$defs/id" },
+        {
+          "description": "Texture path including the file extension, such as minecraft:textures/item/paper.png.",
+          "$ref": "#/$defs/id"
+        },
         {
           "type": "object",
           "properties": {
-            "item": { "$ref": "#/$defs/id" },
-            "block": { "$ref": "#/$defs/id" },
-            "entity": { "$ref": "#/$defs/id" }
+            "item": {
+              "description": "Item ID to render with its inventory model.",
+              "$ref": "#/$defs/id"
+            },
+            "block": {
+              "description": "Block ID to render in its default state. Uses the item form when no standard block model is available.",
+              "$ref": "#/$defs/id"
+            },
+            "entity": {
+              "description": "Living entity ID to preview. Use minecraft:player for the current player.",
+              "$ref": "#/$defs/id"
+            }
           },
           "minProperties": 1,
           "maxProperties": 1,
@@ -71,31 +135,59 @@
       ]
     },
     "id": {
+      "description": "Minecraft resource location such as my_mod:items/hammer. The namespace defaults to minecraft.",
       "type": "string",
       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
     },
     "component": {
+      "description": "Minecraft text component. Use a string for plain text, an object for styling or translation, or an array to combine components.",
       "oneOf": [
         { "type": "string" },
         {
           "type": "object",
           "properties": {
-            "text": { "type": "string" },
-            "translate": { "type": "string" },
+            "text": {
+              "description": "Literal text shown to the reader.",
+              "type": "string"
+            },
+            "translate": {
+              "description": "Translation key resolved in the reader’s language.",
+              "type": "string"
+            },
             "with": {
+              "description": "Arguments substituted into the translated text in order.",
               "type": "array",
               "items": { "$ref": "#/$defs/component" }
             },
             "extra": {
+              "description": "Additional components appended to this text.",
               "type": "array",
               "items": { "$ref": "#/$defs/component" }
             },
-            "bold": { "type": "boolean" },
-            "color": { "type": "string" },
-            "italic": { "type": "boolean" },
-            "underlined": { "type": "boolean" },
-            "hoverEvent": { "type": "object" },
-            "clickEvent": { "$ref": "#/$defs/click" }
+            "bold": {
+              "description": "Render the text in bold.",
+              "type": "boolean"
+            },
+            "color": {
+              "description": "Minecraft color name or hexadecimal RGB string such as #FFAA00.",
+              "type": "string"
+            },
+            "italic": {
+              "description": "Render the text in italics.",
+              "type": "boolean"
+            },
+            "underlined": {
+              "description": "Underline this text.",
+              "type": "boolean"
+            },
+            "hoverEvent": {
+              "description": "Minecraft hover event shown when the pointer rests on this text.",
+              "type": "object"
+            },
+            "clickEvent": {
+              "description": "Action requested when the reader clicks this text.",
+              "$ref": "#/$defs/click"
+            }
           },
           "additionalProperties": true
         },
@@ -107,373 +199,549 @@
       ]
     },
     "click": {
+      "description": "Action and its target. Use open_page with page_id to navigate within the guide.",
       "oneOf": [
         {
           "type": "object",
           "properties": {
-            "action": { "const": "open_page" },
-            "page_id": { "$ref": "#/$defs/id" }
+            "action": {
+              "description": "Open a page in this guide.",
+              "const": "open_page"
+            },
+            "page_id": {
+              "description": "Destination page ID, such as my_mod:blocks/stone.",
+              "$ref": "#/$defs/id"
+            }
           },
-          "required": [
-            "action",
-            "page_id"
-          ],
+          "required": ["action", "page_id"],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
             "action": {
-              "enum": [
-                "open_url",
-                "run_command",
-                "suggest_command",
-                "copy_to_clipboard",
-                "change_page"
-              ]
+              "description": "Minecraft click action that determines how to interpret value.",
+              "enum": ["open_url", "run_command", "suggest_command", "copy_to_clipboard", "change_page"]
             },
-            "value": { "type": "string" }
+            "value": {
+              "description": "Target URL, command, suggested text, clipboard text or page number as a string.",
+              "type": "string"
+            }
           },
-          "required": [
-            "action",
-            "value"
-          ],
+          "required": ["action", "value"],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "open_url" },
-            "url": { "type": "string" }
+            "action": {
+              "description": "Request that Minecraft open a web address.",
+              "const": "open_url"
+            },
+            "url": {
+              "description": "Web address to open, including the protocol.",
+              "type": "string"
+            }
           },
-          "required": [
-            "action",
-            "url"
-          ],
+          "required": ["action", "url"],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "run_command" },
-            "command": { "type": "string" }
+            "action": {
+              "description": "Run a command as the reader.",
+              "const": "run_command"
+            },
+            "command": {
+              "description": "Command to run, including the leading slash.",
+              "type": "string"
+            }
           },
-          "required": [
-            "action",
-            "command"
-          ],
+          "required": ["action", "command"],
           "additionalProperties": false
         }
       ]
     },
     "condition": {
-      "$ref": "#/$defs/id",
-      "description": "Minecraft data-pack predicate ID evaluated for the reader."
+      "description": "Minecraft data-pack predicate ID evaluated for the reader.",
+      "$ref": "#/$defs/id"
     },
     "button": {
+      "description": "A labeled button with optional styling, visibility rules and a click action.",
       "type": "object",
       "properties": {
-        "label": { "$ref": "#/$defs/component" },
-        "icon": { "$ref": "#/$defs/icon" },
-        "item": { "$ref": "#/$defs/id" },
-        "tooltip": { "$ref": "#/$defs/component" },
-        "badge": { "$ref": "#/$defs/component" },
-        "enabled": { "$ref": "#/$defs/condition" },
-        "condition": { "$ref": "#/$defs/condition" },
-        "disabled_tooltip": { "$ref": "#/$defs/component" },
-        "confirm": { "$ref": "#/$defs/component" },
+        "label": {
+          "description": "Text displayed on the button.",
+          "$ref": "#/$defs/component"
+        },
+        "icon": {
+          "description": "Texture or model displayed beside the button.",
+          "$ref": "#/$defs/icon"
+        },
+        "item": {
+          "description": "Item ID shown beside the button. Takes precedence over icon.",
+          "$ref": "#/$defs/id"
+        },
+        "tooltip": {
+          "description": "Text displayed when the pointer rests on the button.",
+          "$ref": "#/$defs/component"
+        },
+        "badge": {
+          "description": "Short text appended to the button label.",
+          "$ref": "#/$defs/component"
+        },
+        "enabled": {
+          "description": "Predicate required to activate the button. If it fails, the button remains visible but disabled.",
+          "$ref": "#/$defs/condition"
+        },
+        "condition": {
+          "description": "Predicate required for the button to appear.",
+          "$ref": "#/$defs/condition"
+        },
+        "disabled_tooltip": {
+          "description": "Hover text for a disabled button.",
+          "$ref": "#/$defs/component"
+        },
+        "confirm": {
+          "description": "Prompt shown before performing the action.",
+          "$ref": "#/$defs/component"
+        },
         "color": {
+          "description": "Label color as an RGB integer. For example, 16711680 is red.",
           "type": "integer",
           "minimum": 0,
           "maximum": 16777215
         },
         "background": {
+          "description": "Button background color as an RGB integer from 0 to 16777215.",
           "type": "integer",
           "minimum": 0,
           "maximum": 16777215
         },
-        "page": { "$ref": "#/$defs/id" },
-        "click_event": { "$ref": "#/$defs/click" },
+        "page": {
+          "description": "Destination page ID. Shorthand for an open_page action.",
+          "$ref": "#/$defs/id"
+        },
+        "click_event": {
+          "description": "Action performed on click. Takes precedence over page.",
+          "$ref": "#/$defs/click"
+        },
         "top_margin": {
+          "description": "Space in GUI pixels above the row. The largest top margin in the row wins.",
           "type": "integer",
           "minimum": 0
         },
         "bottom_margin": {
+          "description": "Space in GUI pixels below the row. The largest bottom margin in the row wins.",
           "type": "integer",
           "minimum": 0
         },
-        "top_divider": { "type": "boolean" },
-        "bottom_divider": { "type": "boolean" }
+        "top_divider": {
+          "description": "Draw a horizontal line above the row.",
+          "type": "boolean"
+        },
+        "bottom_divider": {
+          "description": "Draw a horizontal line below the row.",
+          "type": "boolean"
+        }
       },
-      "required": [
-        "label"
-      ],
+      "required": ["label"],
       "additionalProperties": false
     },
     "block": {
+      "description": "One entry in contents. The type selects the fields available for this block.",
       "oneOf": [
         {
+          "description": "A paragraph that wraps to the available width.",
           "type": "object",
           "properties": {
-            "type": { "const": "text" },
-            "text": { "$ref": "#/$defs/component" },
+            "type": {
+              "description": "A paragraph that wraps to the available width.",
+              "const": "text"
+            },
+            "text": {
+              "description": "Paragraph text, including any styling or links.",
+              "$ref": "#/$defs/component"
+            },
             "scale": {
+              "description": "Text size multiplier. Defaults to 1.",
               "type": "integer",
               "minimum": 1,
               "maximum": 3
             },
             "alignment": {
-              "enum": [
-                "left",
-                "center",
-                "right"
-              ]
+              "description": "Horizontal placement within the available width. Defaults to left.",
+              "enum": ["left", "center", "right"]
             }
           },
-          "required": [
-            "type",
-            "text"
-          ],
+          "required": ["type", "text"],
           "additionalProperties": false
         },
         {
+          "description": "A bold heading with adjustable text size.",
           "type": "object",
           "properties": {
-            "type": { "const": "heading" },
-            "text": { "$ref": "#/$defs/component" },
+            "type": {
+              "description": "A bold heading with adjustable text size.",
+              "const": "heading"
+            },
+            "text": {
+              "description": "Heading text.",
+              "$ref": "#/$defs/component"
+            },
             "scale": {
+              "description": "Text size multiplier. Defaults to 2.",
               "type": "integer",
               "minimum": 1,
               "maximum": 3
             },
             "alignment": {
-              "enum": [
-                "left",
-                "center",
-                "right"
-              ]
+              "description": "Horizontal placement within the available width. Defaults to left.",
+              "enum": ["left", "center", "right"]
             }
           },
-          "required": [
-            "type",
-            "text"
-          ],
+          "required": ["type", "text"],
           "additionalProperties": false
         },
         {
+          "description": "An empty vertical gap between blocks.",
           "type": "object",
           "properties": {
-            "type": { "const": "spacer" },
-            "height": { "type": "integer", "minimum": 1, "maximum": 1024, "default": 8 }
+            "type": {
+              "description": "An empty vertical gap between blocks.",
+              "const": "spacer"
+            },
+            "height": {
+              "description": "Vertical gap in GUI pixels. Defaults to 8.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024,
+              "default": 8
+            }
           },
           "required": ["type"],
           "additionalProperties": false
         },
         {
+          "description": "A horizontal line separating blocks.",
           "type": "object",
           "properties": {
-            "type": { "const": "divider" }
+            "type": {
+              "description": "A horizontal line separating blocks.",
+              "const": "divider"
+            }
           },
-          "required": [
-            "type"
-          ],
+          "required": ["type"],
           "additionalProperties": false
         },
         {
+          "description": "A resource pack texture that scales down to fit the available width.",
           "type": "object",
           "properties": {
-            "type": { "const": "image" },
-            "texture": { "$ref": "#/$defs/id" },
+            "type": {
+              "description": "A resource pack texture that scales down to fit the available width.",
+              "const": "image"
+            },
+            "texture": {
+              "description": "Resource location of the image, including textures/ and the file extension.",
+              "$ref": "#/$defs/id"
+            },
             "width": {
+              "description": "Requested display width in GUI pixels.",
               "type": "integer",
               "minimum": 1,
               "maximum": 1024
             },
             "height": {
+              "description": "Requested display height in GUI pixels. Scales proportionally if the image is too wide.",
               "type": "integer",
               "minimum": 1,
               "maximum": 1024
             },
             "alignment": {
-              "enum": [
-                "left",
-                "center",
-                "right"
-              ]
+              "description": "Horizontal placement within the available width. Defaults to center.",
+              "enum": ["left", "center", "right"]
             }
           },
-          "required": [
-            "type",
-            "texture",
-            "width",
-            "height"
-          ],
+          "required": ["type", "texture", "width", "height"],
           "additionalProperties": false
         },
         {
+          "description": "An inventory item that readers can click to look up recipes in a supported recipe viewer.",
           "type": "object",
           "properties": {
-            "type": { "const": "item" },
-            "item": { "$ref": "#/$defs/id" },
+            "type": {
+              "description": "An inventory item that readers can click to look up recipes in a supported recipe viewer.",
+              "const": "item"
+            },
+            "item": {
+              "description": "Registry ID of the item or block item to display.",
+              "$ref": "#/$defs/id"
+            },
             "size": {
+              "description": "Side length of the square preview in GUI pixels. Defaults to 16.",
               "type": "integer",
               "minimum": 8,
               "maximum": 128
             },
             "alignment": {
-              "enum": [
-                "left",
-                "center",
-                "right"
-              ]
+              "description": "Horizontal placement within the available width. Defaults to center.",
+              "enum": ["left", "center", "right"]
             }
           },
-          "required": [
-            "type",
-            "item"
-          ],
+          "required": ["type", "item"],
           "additionalProperties": false
         },
         {
+          "description": "A living entity model that follows the pointer.",
           "type": "object",
           "properties": {
-            "type": { "const": "entity" },
-            "entity": { "$ref": "#/$defs/id" },
-            "size": { "type": "integer", "minimum": 8, "maximum": 128, "default": 64 },
-            "alignment": { "enum": ["left", "center", "right"], "default": "center" }
+            "type": {
+              "description": "A living entity model that follows the pointer.",
+              "const": "entity"
+            },
+            "entity": {
+              "description": "Living entity ID such as minecraft:creeper. Use minecraft:player for the current player.",
+              "$ref": "#/$defs/id"
+            },
+            "size": {
+              "description": "Side length of the square preview in GUI pixels. Defaults to 64.",
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 128,
+              "default": 64
+            },
+            "alignment": {
+              "description": "Horizontal placement within the available width. Defaults to center.",
+              "enum": ["left", "center", "right"],
+              "default": "center"
+            }
           },
           "required": ["type", "entity"],
           "additionalProperties": false
         },
         {
+          "description": "An item or block item model. Drag horizontally to rotate it.",
           "type": "object",
           "properties": {
-            "type": { "const": "preview" },
-            "item": { "$ref": "#/$defs/id" },
+            "type": {
+              "description": "An item or block item model. Drag horizontally to rotate it.",
+              "const": "preview"
+            },
+            "item": {
+              "description": "Registry ID of the item or block item to display.",
+              "$ref": "#/$defs/id"
+            },
             "size": {
+              "description": "Side length of the square preview in GUI pixels. Defaults to 64.",
               "type": "integer",
               "minimum": 8,
               "maximum": 128
             },
             "alignment": {
-              "enum": [
-                "left",
-                "center",
-                "right"
-              ]
+              "description": "Horizontal placement within the available width. Defaults to center.",
+              "enum": ["left", "center", "right"]
             }
           },
-          "required": [
-            "type",
-            "item"
-          ],
+          "required": ["type", "item"],
           "additionalProperties": false
         },
         {
+          "description": "A crafting grid with cycling ingredient alternatives and the recipe result.",
           "type": "object",
           "properties": {
-            "type": { "const": "recipe" },
-            "recipe": { "$ref": "#/$defs/id" }
+            "type": {
+              "description": "A crafting grid with cycling ingredient alternatives and the recipe result.",
+              "const": "recipe"
+            },
+            "recipe": {
+              "description": "ID of the crafting recipe to display, such as minecraft:crafting_table.",
+              "$ref": "#/$defs/id"
+            }
           },
-          "required": [
-            "type",
-            "recipe"
-          ],
+          "required": ["type", "recipe"],
           "additionalProperties": false
         },
         {
+          "description": "A single button placed in the content flow.",
           "type": "object",
           "properties": {
-            "type": { "const": "button" },
-            "label": { "$ref": "#/$defs/component" },
-            "icon": { "$ref": "#/$defs/icon" },
-            "item": { "$ref": "#/$defs/id" },
-            "tooltip": { "$ref": "#/$defs/component" },
-            "badge": { "$ref": "#/$defs/component" },
-            "enabled": { "$ref": "#/$defs/condition" },
-            "condition": { "$ref": "#/$defs/condition" },
-            "disabled_tooltip": { "$ref": "#/$defs/component" },
-            "confirm": { "$ref": "#/$defs/component" },
+            "type": {
+              "description": "A single button placed in the content flow.",
+              "const": "button"
+            },
+            "label": {
+              "description": "Text displayed on the button.",
+              "$ref": "#/$defs/component"
+            },
+            "icon": {
+              "description": "Texture or model displayed beside the button.",
+              "$ref": "#/$defs/icon"
+            },
+            "item": {
+              "description": "Item ID shown beside the button. Takes precedence over icon.",
+              "$ref": "#/$defs/id"
+            },
+            "tooltip": {
+              "description": "Text displayed when the pointer rests on the button.",
+              "$ref": "#/$defs/component"
+            },
+            "badge": {
+              "description": "Short text appended to the button label.",
+              "$ref": "#/$defs/component"
+            },
+            "enabled": {
+              "description": "Predicate required to activate the button. If it fails, the button remains visible but disabled.",
+              "$ref": "#/$defs/condition"
+            },
+            "condition": {
+              "description": "Predicate required for the button to appear.",
+              "$ref": "#/$defs/condition"
+            },
+            "disabled_tooltip": {
+              "description": "Hover text for a disabled button.",
+              "$ref": "#/$defs/component"
+            },
+            "confirm": {
+              "description": "Prompt shown before performing the action.",
+              "$ref": "#/$defs/component"
+            },
             "color": {
+              "description": "Label color as an RGB integer. For example, 16711680 is red.",
               "type": "integer",
               "minimum": 0,
               "maximum": 16777215
             },
             "background": {
+              "description": "Button background color as an RGB integer from 0 to 16777215.",
               "type": "integer",
               "minimum": 0,
               "maximum": 16777215
             },
-            "page": { "$ref": "#/$defs/id" },
-            "click_event": { "$ref": "#/$defs/click" },
+            "page": {
+              "description": "Destination page ID. Shorthand for an open_page action.",
+              "$ref": "#/$defs/id"
+            },
+            "click_event": {
+              "description": "Action performed on click. Takes precedence over page.",
+              "$ref": "#/$defs/click"
+            },
             "top_margin": {
+              "description": "Space in GUI pixels above the row. The largest top margin in the row wins.",
               "type": "integer",
               "minimum": 0
             },
             "bottom_margin": {
+              "description": "Space in GUI pixels below the row. The largest bottom margin in the row wins.",
               "type": "integer",
               "minimum": 0
             },
-            "top_divider": { "type": "boolean" },
-            "bottom_divider": { "type": "boolean" }
+            "top_divider": {
+              "description": "Draw a horizontal line above the row.",
+              "type": "boolean"
+            },
+            "bottom_divider": {
+              "description": "Draw a horizontal line below the row.",
+              "type": "boolean"
+            }
           },
-          "required": [
-            "type",
-            "label"
-          ],
+          "required": ["type", "label"],
           "additionalProperties": false
         },
         {
+          "description": "A horizontal group of up to four buttons that stacks when space is limited.",
           "type": "object",
           "properties": {
-            "type": { "const": "row" },
+            "type": {
+              "description": "A horizontal group of up to four buttons that stacks when space is limited.",
+              "const": "row"
+            },
             "buttons": {
+              "description": "Button definitions in left-to-right order.",
               "type": "array",
               "items": { "$ref": "#/$defs/button" },
               "minItems": 1,
               "maxItems": 4
             }
           },
-          "required": [
-            "type",
-            "buttons"
-          ],
+          "required": ["type", "buttons"],
           "additionalProperties": false
         },
         {
+          "description": "A collapsible group of content blocks.",
           "type": "object",
           "properties": {
-            "type": { "const": "section" },
-            "title": { "$ref": "#/$defs/component" },
-            "collapsed": { "type": "boolean" },
+            "type": {
+              "description": "A collapsible group of content blocks.",
+              "const": "section"
+            },
+            "title": {
+              "description": "Label on the button that expands or collapses this section.",
+              "$ref": "#/$defs/component"
+            },
+            "collapsed": {
+              "description": "Start with the section closed. Defaults to true.",
+              "type": "boolean"
+            },
             "contents": {
+              "description": "Ordered blocks displayed when the section is expanded.",
               "type": "array",
               "items": { "$ref": "#/$defs/block" }
             }
           },
-          "required": [
-            "type",
-            "title",
-            "contents"
-          ],
+          "required": ["type", "title", "contents"],
           "additionalProperties": false
         },
         {
+          "description": "A bordered summary with a title, preview and labeled values.",
           "type": "object",
           "properties": {
-            "type": { "const": "infobox" },
-            "title": { "$ref": "#/$defs/component" },
-            "preview": { "$ref": "#/$defs/icon" },
-            "size": { "type": "integer", "minimum": 8, "maximum": 128, "default": 80 },
-            "width": { "type": "integer", "minimum": 80, "maximum": 1024, "default": 160 },
-            "alignment": { "enum": ["left", "center", "right"], "default": "right" },
+            "type": {
+              "description": "A bordered summary with a title, preview and labeled values.",
+              "const": "infobox"
+            },
+            "title": {
+              "description": "Centered heading. Defaults to the page title.",
+              "$ref": "#/$defs/component"
+            },
+            "preview": {
+              "description": "Texture, item, block or living entity displayed below the title. Defaults to the page icon.",
+              "$ref": "#/$defs/icon"
+            },
+            "size": {
+              "description": "Preview side length in GUI pixels. Defaults to 80 and shrinks to fit.",
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 128,
+              "default": 80
+            },
+            "width": {
+              "description": "Preferred box width in GUI pixels. Defaults to 160.",
+              "type": "integer",
+              "minimum": 80,
+              "maximum": 1024,
+              "default": 160
+            },
+            "alignment": {
+              "description": "Right alignment lets subsequent content wrap beside the box when space permits. Left and center keep it on its own row.",
+              "enum": ["left", "center", "right"],
+              "default": "right"
+            },
             "rows": {
+              "description": "Label and value pairs displayed below the preview in order.",
               "type": "array",
               "items": {
                 "type": "object",
                 "properties": {
-                  "label": { "$ref": "#/$defs/component" },
-                  "value": { "$ref": "#/$defs/component" }
+                  "label": {
+                    "description": "Bold text in the shaded left column.",
+                    "$ref": "#/$defs/component"
+                  },
+                  "value": {
+                    "description": "Text in the right column. Long values wrap automatically.",
+                    "$ref": "#/$defs/component"
+                  }
                 },
                 "required": ["label", "value"],
                 "additionalProperties": false
@@ -484,10 +752,15 @@
           "additionalProperties": false
         },
         {
+          "description": "A grid of text components with equal-width columns and wrapping cells.",
           "type": "object",
           "properties": {
-            "type": { "const": "table" },
+            "type": {
+              "description": "A grid of text components with equal-width columns and wrapping cells.",
+              "const": "table"
+            },
             "rows": {
+              "description": "Rows of one to eight text components each. The longest row determines the column count.",
               "type": "array",
               "items": {
                 "type": "array",
@@ -497,10 +770,7 @@
               }
             }
           },
-          "required": [
-            "type",
-            "rows"
-          ],
+          "required": ["type", "rows"],
           "additionalProperties": false
         }
       ]

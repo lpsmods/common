@@ -1,9 +1,9 @@
 {
   "title": {
-    "translate":"guide.common.items"
+    "translate": "guide.common.items"
   },
   "body": {
-    "translate":"guide.common.items.desc"
+    "translate": "guide.common.items.desc"
   },
   "icon": {
     "item": "lpsm_example:guide_book"

@@ -1,0 +1,71 @@
+{
+  "title": {
+    "translate":"guide.common.faq"
+  },
+  "icon": {"item": "minecraft:knowledge_book"},
+  "contents": [
+    {
+      "type": "section",
+      "title": {
+        "translate":"guide.common.faq.1"
+      },
+      "contents": [
+        { "type": "text", "text": {"translate": "guide.common.faq.1.answer"} }
+      ]
+    },
+    {
+      "type": "section",
+      "title": {
+        "translate":"guide.common.faq.2"
+      },
+      "contents": [
+        { "type": "text", "text": {"translate": "guide.common.faq.2.answer"} }
+      ]
+    },
+    {
+      "type": "section",
+      "title": {
+        "translate":"guide.common.faq.3"
+      },
+      "contents": [
+        { "type": "text", "text": {"translate": "guide.common.faq.3.answer"} }
+      ]
+    },
+    {
+      "type": "section",
+      "title": {
+        "translate":"guide.common.faq.4"
+      },
+      "contents": [
+        { "type": "text", "text": {"translate": "guide.common.faq.4.answer"} }
+      ]
+    },
+    {
+      "type": "section",
+      "title": {
+        "translate":"guide.common.faq.5"
+      },
+      "contents": [
+        { "type": "text", "text": {"translate": "guide.common.faq.5.answer"} }
+      ]
+    },
+    {
+      "type": "section",
+      "title": {
+        "translate":"guide.common.faq.6"
+      },
+      "contents": [
+        { "type": "text", "text": {"translate": "guide.common.faq.6.answer"} }
+      ]
+    },
+    {
+      "type": "section",
+      "title": {
+        "translate":"guide.common.faq.7"
+      },
+      "contents": [
+        { "type": "text", "text": {"translate": "guide.common.faq.7.answer"} }
+      ]
+    }
+  ]
+}

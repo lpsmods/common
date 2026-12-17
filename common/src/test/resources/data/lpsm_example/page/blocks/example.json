@@ -2,15 +2,20 @@
   "title": "Example Block",
   "icon": { "block": "minecraft:stone" },
   "contents": [
-    {"type": "preview", "item": "minecraft:stone", "size": 48},
-    {"type": "text", "text": "desc"},
-    {"type": "spacer"},
-    {"type": "table", "rows": [["Tool", "Pickaxe"], ["Blast Resistance", "1"], ["Hardness", "1"], ["Luminous",
-      {
-        "text":"No", "color": "red"
-      }]]},
-    {"type": "spacer"},
-    {"type": "heading", "text": "Obtain"},
-    {"type": "text", "text": "Generates underground at Y=0"}
+    {
+      "type": "infobox",
+      "title": "Stone",
+      "preview": { "block": "minecraft:stone" },
+      "rows": [
+        { "label": "Tool", "value": "Pickaxe" },
+        { "label": "Blast Resistance", "value": "1" },
+        { "label": "Hardness", "value": "1" },
+        { "label": "Luminous", "value": {"text": "No", "color": "red"} }
+      ]
+    },
+    { "type": "text", "text": "desc" },
+    { "type": "spacer" },
+    { "type": "heading", "text": "Obtain" },
+    { "type": "text", "text": "Generates underground at Y=0" }
   ]
 }

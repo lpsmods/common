@@ -1,9 +1,9 @@
 {
   "title": {
-    "translate":"guide.common.changelogs"
+    "translate": "guide.common.changelogs"
   },
   "body": {
-    "translate":"guide.common.changelogs.desc"
+    "translate": "guide.common.changelogs.desc"
   },
   "buttons": ["lpsm_example:changelogs/example"]
 }

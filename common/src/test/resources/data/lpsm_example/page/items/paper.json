@@ -2,13 +2,18 @@
   "title": "Paper",
   "icon": { "item": "minecraft:paper" },
   "contents": [
-    {"type": "item", "item": "minecraft:paper", "size": 24},
-    {"type": "text", "text": "desc"},
-    {"type": "spacer"},
-    {"type": "heading", "text": "Usage"},
-    {"type": "text", "text": "Used to break stone like blocks."},
-    {"type": "spacer"},
-    {"type": "heading", "text": "Obtain"},
-    {"type": "text", "text": "Crafted with Planks and Sticks."}
+    {
+      "type": "infobox",
+      "title": "Paper",
+      "preview": { "item": "minecraft:paper" },
+      "rows": []
+    },
+    { "type": "text", "text": "desc" },
+    { "type": "spacer" },
+    { "type": "heading", "text": "Usage" },
+    { "type": "text", "text": "Used to break stone like blocks." },
+    { "type": "spacer" },
+    { "type": "heading", "text": "Obtain" },
+    { "type": "text", "text": "Crafted with Planks and Sticks." }
   ]
 }

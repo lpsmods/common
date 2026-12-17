@@ -7,13 +7,15 @@
       "title": "Creeper",
       "preview": { "entity": "minecraft:creeper" },
       "rows": [
-        {"label": "Mob type", "value": "Monster"},
-        {"label": "Health", "value": "20"},
-        {"label": "Behavior", "value": {"text": "Hostile", "color": "red"}},
-        {"label": "Drops", "value": "Gunpowder"}
+        { "label": "Mob type", "value": "Monster" },
+        { "label": "Health", "value": "20" },
+        { "label": "Behavior", "value": { "text": "Hostile", "color": "red" } },
+        { "label": "Drops", "value": "Gunpowder" }
       ]
     },
-    {"type": "spacer"},
-    {"type": "text", "text": "Creepers explode when they get close to a player."}
+    {
+      "type": "text",
+      "text": "Creepers explode when they get close to a player."
+    }
   ]
 }
